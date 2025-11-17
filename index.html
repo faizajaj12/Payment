@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment BY LaibStore</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f0f0f;
+            color: #f0f0f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #2d2d2d, #1a1a1a);
+            padding: 25px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #ffffff, #cccccc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .payment-methods {
+            padding: 20px;
+        }
+
+        .payment-title {
+            font-size: 18px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #e0e0e0;
+        }
+
+        .payment-card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .payment-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border-color: #555;
+        }
+
+        .payment-card.active {
+            border-color: #4a90e2;
+            background: #1e2a3a;
+        }
+
+        .payment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .payment-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .dana {
+            background: linear-gradient(135deg, #1087dd, #0a5a9c);
+        }
+
+        .gopay {
+            background: linear-gradient(135deg, #00a94f, #007e38);
+        }
+
+        .payment-name {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .payment-details {
+            background: #252525;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 10px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .detail-label {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            font-size: 16px;
+            color: #fff;
+        }
+
+        .copy-btn {
+            background: #333;
+            color: #fff;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+            margin-top: 5px;
+        }
+
+        .copy-btn:hover {
+            background: #444;
+        }
+
+        .channel-section {
+            padding: 20px;
+            border-top: 1px solid #333;
+        }
+
+        .channel-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            text-align: center;
+            color: #e0e0e0;
+        }
+
+        .channel-card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+        }
+
+        .channel-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border-color: #555;
+        }
+
+        .channel-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #25D366;
+        }
+
+        .channel-name {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .channel-desc {
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .channel-btn {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .channel-btn:hover {
+            background: #128C7E;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 12px;
+            border-top: 1px solid #333;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #1a1a1a;
+            color: #fff;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            border-left: 4px solid #4a90e2;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                border-radius: 15px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .payment-card, .channel-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>LAIBSTORE PAYMENT</h1>
+            <p>Pilih metode pembayaran yang tersedia</p>
+        </div>
+        
+        <div class="payment-methods">
+            <h2 class="payment-title">Metode Pembayaran</h2>
+            
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-icon dana">D</div>
+                    <div class="payment-name">DANA</div>
+                </div>
+                <div class="payment-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Nomor:</span>
+                        <span class="detail-value">083129165178</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Atas Nama:</span>
+                        <span class="detail-value">ST. AZIZAH</span>
+                    </div>
+                    <button class="copy-btn" data-text="083129165178">Salin Nomor</button>
+                </div>
+            </div>
+            
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-icon gopay">G</div>
+                    <div class="payment-name">GOPAY</div>
+                </div>
+                <div class="payment-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Nomor:</span>
+                        <span class="detail-value">085950392510</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Atas Nama:</span>
+                        <span class="detail-value">LAIBSTORE</span>
+                    </div>
+                    <button class="copy-btn" data-text="085950392510">Salin Nomor</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="channel-section">
+            <h2 class="channel-title">Saluran Informasi</h2>
+            
+            <div class="channel-card">
+                <div class="channel-icon">📢</div>
+                <h3 class="channel-name">WhatsApp Channel</h3>
+                <p class="channel-desc">Bergabung dengan saluran WhatsApp kami untuk informasi terbaru</p>
+                <a href="https://whatsapp.com/channel/0029VbC4D17GE56oNFhjKG1z" target="_blank" class="channel-btn">Bergabung Sekarang</a>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2023 LaibStore. Semua hak dilindungi.</p>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">
+        Nomor berhasil disalin!
+    </div>
+
+    <script>
+        // Fungsi untuk menyalin teks ke clipboard
+        document.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const textToCopy = this.getAttribute('data-text');
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    showNotification();
+                });
+            });
+        });
+
+        // Fungsi untuk menampilkan notifikasi
+        function showNotification() {
+            const notification = document.getElementById('notification');
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
